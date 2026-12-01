@@ -67,8 +67,7 @@
     }
     d.addEventListener("click", function (e) {
       var a = e.target.closest("a");
-      if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return;
-      e.preventDefault(); sessionStorage.setItem("tr", "1");
+      if (!a || a.target || a.hasAttribute("download") || /\.pdf$/i.test(a.pathname) || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return;       e.preventDefault(); sessionStorage.setItem("tr", "1");
       pn.textContent = nm(a.pathname); lb.textContent = "(Next)"; cnt.textContent = "000"; tr.classList.add("in");
       var iv = count(55); setTimeout(function () { clearInterval(iv); location.href = a.href }, 720);
     });
