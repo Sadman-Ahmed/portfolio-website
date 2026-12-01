@@ -6,7 +6,7 @@
   var y = $("#y"); if (y) y.textContent = new Date().getFullYear();
   /* menu */
   var mb = $("#menubtn"), mn = $("#menu");
-  function menu(o) { mn.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.textContent = o ? "Close" : "Menu"; mn.inert = !o }
+  function menu(o) { mn.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.textContent = o ? "Close" : "Menu"; mn.inert = !o; h.style.overflow = o ? "hidden" : "" }
   mn.inert = true; mb.addEventListener("click", function () { menu(!mn.classList.contains("open")) });
   d.addEventListener("keydown", function (e) { if (e.key === "Escape") menu(false) });
   var p = $("#pause"); if (p) p.addEventListener("click", function () { var s = h.classList.toggle("paused"); p.textContent = s ? "(Play motion)" : "(Pause motion)" });
