@@ -38,14 +38,4 @@ Preview the production build locally with any static file server:
 ```bash
 npm run build
 npm run preview
-```
 
-
-## Project structure
-
-```
-app/                 Pages, layout, fonts and global CSS
-components/          Client-side interactions and shared UI
-public/assets/       Resume PDF and static assets
-legacy/              Original static HTML/CSS/JS site (kept for reference)
-```
